@@ -38,6 +38,38 @@
     window.addEventListener('scroll', onScroll, { passive: true });
 })();
 
+/* Home journey: crossfade ambient layers as each chapter reaches the viewport. */
+(function () {
+    const main = document.querySelector('.page-home #main-content');
+    if (!main) return;
+
+    const sections = Array.from(main.querySelectorAll('[data-journey-scene]'));
+    if (!sections.length) return;
+
+    let scheduled = false;
+    function updateScene() {
+        scheduled = false;
+        const focalPoint = window.innerHeight * 0.55;
+        const active = sections.find((section) => {
+            const bounds = section.getBoundingClientRect();
+            return bounds.top <= focalPoint && bounds.bottom > focalPoint;
+        });
+        if (active && main.dataset.journeyScene !== active.dataset.journeyScene) {
+            main.dataset.journeyScene = active.dataset.journeyScene;
+        }
+    }
+
+    function scheduleUpdate() {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(updateScene);
+    }
+
+    updateScene();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+})();
+
 /* ── Trust counter animation ─────────────────────────────────── */
 (function () {
     function animateCounter(el) {
@@ -97,28 +129,24 @@
 
 /* ── Form character limits (contact & careers) ─────────────── */
 (function () {
-    const FORM_CHAR_LIMIT = 4000;
     const FORMS = ['#contactForm', '#careersForm'];
 
     function initCharLimits(form) {
-        const fields = form.querySelectorAll(
-            'input:not([type="hidden"]):not([type="file"]), textarea'
-        );
+        const fields = form.querySelectorAll('textarea[maxlength]');
 
         fields.forEach((field) => {
-            field.maxLength = FORM_CHAR_LIMIT;
+            const limit = field.maxLength;
 
             const counter = document.createElement('span');
             const counterId = `${field.id || field.name}-char-count`;
             counter.id = counterId;
             counter.className = 'contact-form__char-count';
-            counter.setAttribute('aria-live', 'polite');
             field.setAttribute('aria-describedby', counterId);
 
             const update = () => {
                 const len = field.value.length;
-                counter.textContent = `${len} / ${FORM_CHAR_LIMIT}`;
-                counter.classList.toggle('contact-form__char-count--limit', len >= FORM_CHAR_LIMIT);
+                counter.textContent = `${len} / ${limit}`;
+                counter.classList.toggle('contact-form__char-count--limit', len >= limit);
             };
 
             field.addEventListener('input', update);

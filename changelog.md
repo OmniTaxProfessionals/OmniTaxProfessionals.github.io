@@ -1,5 +1,58 @@
 # Changelog — OmniTax Professionals Website
 
+## 2026-12-11 - Homepage scroll journey and animation catalogue (local review draft)
+
+- Added a decorative, accessible-to-ignore atmosphere layer to the homepage with fine grid, sage and gold light layers. The five existing sections are marked as hero, About, Leadership, Explore and Contact scenes; their text and links are unchanged.
+- Added a small passive scroll/resize controller in `js/main.js` that identifies the section near the viewport centre, updates `data-journey-scene`, and crossfades the ambient layers. Updates are batched through `requestAnimationFrame` and run only on the homepage.
+- Added a CSS scroll timeline that slowly moves the grid as the page scrolls where supported. Static CSS remains available without scroll-timeline support or JavaScript. `prefers-reduced-motion: reduce` hides the moving atmosphere and restores solid light-section backgrounds.
+- Added `docs/animation-ideas.md`: 60 ideas with a description, build approach, and exact copy/structure needs. Only the scroll journey is implemented; the other ideas remain proposals.
+- Checked the localhost homepage in Edge while scrolling through About, Leadership and Explore: scene markers updated and the grid, sage and gold treatments rendered. `node --check js/main.js` and `git diff --check` passed.
+- Preserved the homepage copy and all pre-existing roster/image edits. No commit or deployment was made.
+
+## 2026-12-11 - Homepage copy restored and Services label adjusted (local review draft)
+
+- Restored the homepage SEO description, hero eyebrow, headline, paragraph, action labels, About introduction, Explore introduction, Our Values preview, and footer tagline to their exact pre-polish wording. This includes the original `&nbspWe` fragment and `accross` spelling because this request was to revert all homepage text changes.
+- Removed the added numeric text from homepage navigation cards. The visual-only styling updates (spacing, photo frame, badges, card corner, and page-wide focus treatments) remain.
+- Kept the absolute Open Graph and Twitter image URLs as image metadata; removed the new homepage Open Graph image-alt text.
+- Changed the Services client section heading to the requested **"Clients We Serve"**. Client and industry content is unchanged.
+- No animation ideas were implemented in this pass. No commit or deployment was made.
+
+## 2026-12-11 - Public website polish (local review draft; not committed)
+
+### Direction and scope
+
+- Refined the existing public, static HTML/CSS/JavaScript website. No server-side feature, client portal, confidential content, or new data collection was introduced.
+- Preserved the current uncommitted team roster and photo changes already present in the working tree; this pass did not edit `assets/info/team.json` or any team images.
+
+### Homepage and shared visual system
+
+- Replaced the broad homepage headline with **"Clarity for Complex Tax Decisions"** and a clearer introduction to senior-led tax advisory, transactions and compliance support. Added a Brisbane/Australia location cue and more conversational service and contact calls to action.
+- Tightened the About and Explore introductions. Brought the homepage Our Values preview into alignment with the six actual values listed on the Our Values page.
+- Refined the hero's type scale, text width, photo framing and credential badges. At stacked widths the message appears before the photo. Existing green/gold branding and the reduced-motion treatment remain in place.
+- Added subtle numbered detail to homepage navigation cards, a cleaner decorative corner, and a legible arrow affordance. Replaced text-dependent dropdown carets with CSS-drawn carets.
+- Changed inner-page hero backgrounds to a darker green progression with restrained gold trim; raised the contrast of supporting text and footer legal/navigation text, and added a visible keyboard focus outline for links and controls.
+
+### Services page
+
+- Replaced the two-column, 23-item undifferentiated list with four semantic, responsive groups: Advisory (11), Transactions (3), Compliance (4), and Governance (5). Every original service entry remains present, with ampersands escaped where necessary in HTML.
+- Added a four-link "Explore by need" jump navigation and styled the service groups as bordered editorial cards. The detail lists switch from two columns to one on narrower screens; the cards stack on mobile.
+- Corrected the mobile Services navigation target from `/services/` to `/our-services/`, added its current-page indicator, and aligned the canonical and Open Graph URLs to the actual Services path.
+- Renamed the secondary client section heading from "Clients We Service" to "Who We Work With" without changing the list of client types or industries.
+
+### Forms, copy and sharing
+
+- Limited visible character counters to the two message textareas. Short contact and career fields now have appropriate length limits (names 120, email 254, phone 40, organisation 160); message fields retain the 4,000-character limit. Removed per-keystroke live announcements from the message counter.
+- Corrected the repeated footer typo "accross" on public pages and removed the stray `&nbspWe` text in the homepage hero.
+- Switched public-page Open Graph image references from a relative logo path to the absolute team-photo URL; the homepage Twitter image uses the same URL and has an Open Graph image alt description. This is an existing photo, not a new asset.
+
+### Verification and review notes
+
+- `node --check js/main.js` and `git diff --check` passed.
+- Parsed all nine public pages (`/`, Services, People, Values, Insights, Careers, Contact, Privacy, Terms) and checked their root-relative `href`/`src` targets: **zero missing local targets**. Parsed `team.json` successfully.
+- Checked that Services contains **four groups and all 23 original service items**.
+- A partial 540px responsive preview was observed in the user's existing Edge localhost tab: the revised copy, action buttons, links and card numbers rendered and the browser console showed no messages. The preview viewport was only 331px high and the user then interacted with that window, so a complete desktop/mobile visual review remains necessary. The separate in-app browser could not reach localhost or resolve the live domain. In particular, review the full hero wrapping, Services card heights and crop of the existing team photo in social previews.
+- No files were committed or deployed. The working tree already contained uncommitted roster and image edits before this pass.
+
 ## 2026-07-13 — FormSubmit recipient email corrected
 
 - Updated FormSubmit `action` URLs on `contact/index.html` and `careers/index.html` from `sam.garg2101@gmail.com` to `contact@omnitax.com.au`.

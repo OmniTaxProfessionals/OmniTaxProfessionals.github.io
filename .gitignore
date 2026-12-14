@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+development/
+docs/
 
 # OS & editor noise
 .DS_Store
