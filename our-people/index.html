@@ -513,6 +513,17 @@
             return formatPhotoOffset(x, 'center') + ' ' + formatPhotoOffset(y, 'top');
         }
 
+        function getLinkedInUrl(value) {
+            if (typeof value !== 'string' || !value.trim()) return null;
+            try {
+                const url = new URL(value.trim());
+                if (url.protocol !== 'https:' || !/(^|\.)linkedin\.com$/i.test(url.hostname)) return null;
+                return url.href;
+            } catch (e) {
+                return null;
+            }
+        }
+
         /* -- Load team from assets/info/team.json -- */
         async function loadTeam() {
             const grid = document.getElementById('teamGrid');
@@ -562,6 +573,7 @@
                     
                     card.addEventListener('click', () => openModal(modalId));
                     card.addEventListener('keydown', e => {
+                        if (e.target !== card) return;
                         if (e.key === 'Enter' || e.key === ' ') openModal(modalId);
                     });
 
@@ -571,9 +583,23 @@
                             <h3 class="people-card__name">${person.name}</h3>
                             <p class="people-card__role">${person.title}</p>
                             <p class="people-card__bio-preview">${person.bioPreview}</p>
-                            <span class="people-card__cta" aria-hidden="true">View Profile</span>
+                            <div class="people-card__actions">
+                                <span class="people-card__cta" aria-hidden="true">View Profile</span>
+                            </div>
                         </div>
                     `;
+                    const linkedinUrl = getLinkedInUrl(person.linkedin);
+                    if (linkedinUrl) {
+                        const link = document.createElement('a');
+                        link.className = 'people-card__linkedin';
+                        link.href = linkedinUrl;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.textContent = 'LinkedIn';
+                        link.setAttribute('aria-label', 'View ' + person.name + ' on LinkedIn (opens in a new tab)');
+                        link.addEventListener('click', e => e.stopPropagation());
+                        card.querySelector('.people-card__actions').appendChild(link);
+                    }
                     grid.appendChild(card);
 
                     /* -- 3. Define Modal Photo (standing) -- */

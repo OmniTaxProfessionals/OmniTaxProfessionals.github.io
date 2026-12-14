@@ -884,8 +884,16 @@ p {
     overflow: hidden;
 }
 
-.people-card__cta {
+.people-card__actions {
     margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.people-card__cta {
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--omni-green);
@@ -905,6 +913,21 @@ p {
 
 .people-card:hover .people-card__cta {
     gap: 10px;
+}
+
+.people-card__linkedin {
+    color: var(--omni-green);
+    font-family: var(--font-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.people-card__linkedin:hover,
+.people-card__linkedin:focus-visible {
+    color: var(--omni-gold-dark);
 }
 
 /* ── 9. Modal ─────────────────────────────────────────────── */
