@@ -56,6 +56,12 @@ and the updated HTML pages together. The new filename makes browsers fetch the
 new photo without visitors clearing their cache. Keep the source file as the
 input for the next update.
 
+For People page card and profile photos, replace the original files in
+`assets/images/team/`, then run `node scripts/version-people-photos.js`.
+Commit and publish the new versioned images, `assets/info/team.json`, and
+`our-people/index.html` together. This also versions the team data request so
+returning visitors receive the new photo URLs.
+
 ## Developer notes
 
 - **Changelog:** [changelog.md](changelog.md) — authoritative record of all changes.

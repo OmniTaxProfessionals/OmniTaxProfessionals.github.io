@@ -533,7 +533,7 @@
             console.log("Attempting to fetch JSON...");
 
             try {
-                const res = await fetch('/assets/info/team.json');
+                const res = await fetch('/assets/info/team.json?v=f1876dd0');
                 
                 if (!res.ok) {
                     throw new Error(`HTTP error! status: ${res.status}`);
