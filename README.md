@@ -50,6 +50,12 @@ Open `http://localhost:3000` (serve) or `http://localhost:8080` (Python).
 
 See [docs/admin-workflows.md](docs/admin-workflows.md) for step-by-step instructions on adding Insights PDFs and team members via GitHub Actions or local CLI.
 
+To update the homepage team photo, replace `assets/images/team-photo.jpg`, then run
+`node scripts/version-team-photo.js`. Commit and publish the new versioned image
+and the updated HTML pages together. The new filename makes browsers fetch the
+new photo without visitors clearing their cache. Keep the source file as the
+input for the next update.
+
 ## Developer notes
 
 - **Changelog:** [changelog.md](changelog.md) — authoritative record of all changes.
